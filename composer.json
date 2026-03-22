@@ -57,15 +57,25 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite",
+            "php artisan serve"
         ],
         "test": [
             "@php artisan config:clear --ansi",
-            "@php artisan test"
+            "@php artisan test --parallel"
         ],
-        "analyse": "@php vendor/bin/phpstan analyse",
-        "lint": "@php vendor/bin/phpcs --standard=PSR12 app",
-        "lint-fix": "@php vendor/bin/phpcbf --standard=PSR12 app"
+        "test:coverage": [
+            "@php artisan test --coverage --coverage-html coverage"
+        ],
+        "analyse": [
+            "@php vendor/bin/phpstan analyse app"
+        ],
+        "lint": [
+            "@php vendor/bin/phpcs --standard=PSR12 app"
+        ],
+        "lint-fix": [
+            "@php vendor/bin/phpcbf --standard=PSR12 app"
+        ]
     },
     "extra": {
         "laravel": {
